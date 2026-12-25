@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 暖冬手作｜耶誕花圈 DIY 免費體驗活動報名</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Sans TC 與 Noto Serif TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+    <!-- 設定自訂 Tailwind 主題色彩與字體 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        serif: ['"Noto Serif TC"', 'serif'],
+                    },
+                    colors: {
+                        pine: {
+                            50: '#f2f7f4',
+                            100: '#e0ede6',
+                            600: '#2d5a43',
+                            700: '#234735',
+                            800: '#1b3629',
+                            900: '#14291f',
+                        },
+                        berry: {
+                            50: '#fdf3f2',
+                            100: '#fce4e1',
+                            600: '#b83b35',
+                            700: '#9a2f2a',
+                        },
+                        gold: {
+                            400: '#d4af37',
+                            500: '#c59b27',
+                        },
+                        cream: '#fcfaf7',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 背景飄雪微動畫（加入左右輕柔飄移） */
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) translateX(0px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.9;
+            }
+            50% {
+                transform: translateY(50vh) translateX(25px) rotate(180deg);
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(110vh) translateX(-15px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        .snowflake {
+            position: fixed;
+            top: -10vh;
+            color: #ffffff;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.8), 0 0 12px rgba(212, 175, 55, 0.3);
+            user-select: none;
+            pointer-events: none;
+            z-index: 2;
+            animation: fall linear infinite;
+        }
+        /* 耶誕花圈背景柔和浮動動畫 */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+        .bg-wreath {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.14;
+            animation: gentleFloat 10s ease-in-out infinite;
+        }
+        /* 自訂 Radio / Checkbox 選中效果 */
+        .theme-card input:checked + div {
+            border-color: #234735;
+            background-color: #f2f7f4;
+            box-shadow: 0 4px 12px rgba(35, 71, 53, 0.12);
+        }
+        .theme-card input:checked + div .check-badge {
+            opacity: 1;
+            transform: scale(1);
+        }
+        /* 平滑過渡 */
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-cream text-stone-800 antialiased min-h-screen relative overflow-x-hidden">
+
+    <!-- 裝飾性背景耶誕花圈（左右對稱柔和點綴，不干擾閱讀） -->
+    <div class="bg-wreath -left-24 top-1/3 w-72 h-72 sm:w-96 sm:h-96" aria-hidden="true">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="68" stroke="#234735" stroke-width="26" stroke-dasharray="14 8"/>
+            <circle cx="100" cy="100" r="68" stroke="#2D5A43" stroke-width="14"/>
+            <circle cx="100" cy="100" r="56" stroke="#1B3629" stroke-width="6" stroke-dasharray="8 6"/>
+            <!-- 漿果與松果點綴 -->
+            <circle cx="48" cy="64" r="6" fill="#B83B35"/>
+            <circle cx="56" cy="54" r="5" fill="#D94E48"/>
+            <circle cx="152" cy="136" r="6" fill="#B83B35"/>
+            <circle cx="144" cy="146" r="5" fill="#D94E48"/>
+            <circle cx="66" cy="156" r="6" fill="#B83B35"/>
+            <circle cx="148" cy="58" r="7" fill="#D4AF37"/>
+            <circle cx="42" cy="128" r="5" fill="#D4AF37"/>
+            <!-- 蝴蝶結 -->
+            <path d="M100 32C82 14 60 22 64 36C68 46 88 38 100 32Z" fill="#B83B35"/>
+            <path d="M100 32C118 14 140 22 136 36C132 46 112 38 100 32Z" fill="#B83B35"/>
+            <circle cx="100" cy="32" r="7" fill="#D4AF37"/>
+        </svg>
+    </div>
+    <div class="bg-wreath -right-24 bottom-12 w-72 h-72 sm:w-96 sm:h-96" style="animation-delay: -5s;" aria-hidden="true">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="68" stroke="#234735" stroke-width="26" stroke-dasharray="14 8"/>
+            <circle cx="100" cy="100" r="68" stroke="#2D5A43" stroke-width="14"/>
+            <circle cx="100" cy="100" r="56" stroke="#1B3629" stroke-width="6" stroke-dasharray="8 6"/>
+            <circle cx="152" cy="64" r="6" fill="#B83B35"/>
+            <circle cx="144" cy="54" r="5" fill="#D94E48"/>
+            <circle cx="48" cy="136" r="6" fill="#B83B35"/>
+            <circle cx="56" cy="146" r="5" fill="#D94E48"/>
+            <circle cx="134" cy="156" r="6" fill="#B83B35"/>
+            <circle cx="52" cy="58" r="7" fill="#D4AF37"/>
+            <circle cx="158" cy="128" r="5" fill="#D4AF37"/>
+            <path d="M100 32C82 14 60 22 64 36C68 46 88 38 100 32Z" fill="#B83B35"/>
+            <path d="M100 32C118 14 140 22 136 36C132 46 112 38 100 32Z" fill="#B83B35"/>
+            <circle cx="100" cy="32" r="7" fill="#D4AF37"/>
+        </svg>
+    </div>
+
+    <!-- 裝飾性飄雪容器 (由 JS 生成) -->
+    <div id="snow-container" aria-hidden="true"></div>
+
+    <!-- 背景音樂播放器與右下角懸浮控制鈕 -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://img.ai365.fans/artworks/af80a7e3-a901-4875-90fa-487a17aa27c8/i3ju21lbyin.mp3" type="audio/mpeg">
+    </audio>
+    <button type="button" id="music-toggle-btn"
+        aria-label="切換背景音樂播放"
+        class="fixed bottom-5 right-5 z-40 flex items-center gap-2 px-4 py-2.5 rounded-full bg-pine-900/90 hover:bg-pine-800 text-white border border-gold-400/50 shadow-xl backdrop-blur-sm transition-all duration-300 active:scale-95">
+        <span id="music-icon" class="text-lg leading-none">🎵</span>
+        <span id="music-label" class="text-xs font-medium tracking-wide">播放音樂</span>
+    </button>
+
+    <!-- 頂部 Hero 橫幅 -->
+    <header class="relative bg-pine-900 text-white overflow-hidden">
+        <!-- 背景裝飾光暈 -->
+        <div class="absolute inset-0 opacity-25 pointer-events-none" style="background-image: radial-gradient(circle at 20% 30%, #d4af37 0%, transparent 45%), radial-gradient(circle at 80% 70%, #b83b35 0%, transparent 50%);"></div>
+        <!-- Hero 區柔和背景大花圈輪廓 -->
+        <div class="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none" aria-hidden="true">
+            <svg class="w-[520px] h-[520px]" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="76" stroke="#d4af37" stroke-width="18" stroke-dasharray="10 8"/>
+                <circle cx="100" cy="100" r="64" stroke="#ffffff" stroke-width="3" stroke-dasharray="4 6"/>
+            </svg>
+        </div>
+        
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 text-center">
+            <!-- 內嵌 SVG 耶誕花圈插圖 -->
+            <div class="inline-flex items-center justify-center w-20 h-20 mb-5 rounded-full bg-pine-800/80 border border-gold-400/40 shadow-lg">
+                <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="32" cy="34" r="20" stroke="#3E7A59" stroke-width="8" stroke-linecap="round" stroke-dasharray="6 4"/>
+                    <circle cx="32" cy="34" r="20" stroke="#2D5A43" stroke-width="4"/>
+                    <!-- 紅色漿果 -->
+                    <circle cx="15" cy="24" r="2.5" fill="#D94E48"/>
+                    <circle cx="18" cy="21" r="2" fill="#E86D68"/>
+                    <circle cx="49" cy="42" r="2.5" fill="#D94E48"/>
+                    <circle cx="46" cy="46" r="2" fill="#E86D68"/>
+                    <circle cx="22" cy="51" r="2.5" fill="#D94E48"/>
+                    <!-- 金色飾球 -->
+                    <circle cx="48" cy="22" r="2.5" fill="#E3C15B"/>
+                    <circle cx="14" cy="42" r="2" fill="#E3C15B"/>
+                    <!-- 頂部緞帶蝴蝶結 -->
+                    <path d="M32 14C27 8 20 10 21 15C22 18 28 16 32 14Z" fill="#B83B35"/>
+                    <path d="M32 14C37 8 44 10 43 15C42 18 36 16 32 14Z" fill="#B83B35"/>
+                    <path d="M30 15L26 24" stroke="#B83B35" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M34 15L38 24" stroke="#B83B35" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="32" cy="14" r="2.5" fill="#D4AF37"/>
+                </svg>
+            </div>
+
+            <div class="inline-block px-3.5 py-1 mb-4 rounded-full bg-berry-600/90 text-white text-xs sm:text-sm font-medium tracking-wider shadow-sm">
+                🎉 免費公益回饋活動｜名額有限
+            </div>
+            
+            <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4 leading-tight">
+                2026 暖冬手作｜耶誕花圈 DIY
+            </h1>
+            
+            <p class="text-pine-100 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+                在歲末年終的溫暖時刻，邀請您一起動手綁製專屬的耶誕花圈！使用新鮮雪松、諾貝松等冬季葉材，搭配松果、乾燥果實與絲帶，為居家空間增添滿滿的節慶香氣與氛圍。
+            </p>
+        </div>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 -mt-6 pb-16">
+        
+        <!-- 活動資訊摘要卡片 -->
+        <section class="bg-white rounded-2xl shadow-lg border border-stone-200/80 p-5 sm:p-7 mb-8">
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-pine-800 mb-4 flex items-center gap-2">
+                <span class="w-1.5 h-5 bg-berry-600 rounded-full"></span>
+                活動資訊
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm sm:text-base">
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-pine-50/70">
+                    <span class="text-xl leading-none mt-0.5">📅</span>
+                    <div>
+                        <p class="font-bold text-pine-900">活動日期與場次</p>
+                        <p class="text-stone-600 mt-0.5">2026 年 12 月 26 日（六）</p>
+                        <p class="text-stone-600">上午場 10:00-12:00 / 下午場 14:00-16:00</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-pine-50/70">
+                    <span class="text-xl leading-none mt-0.5">📍</span>
+                    <div>
+                        <p class="font-bold text-pine-900">活動地點</p>
+                        <p class="text-stone-600 mt-0.5">新北市淡水區暖冬藝文空間（錄取通知信內將附上詳細交通指引）</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-berry-50/70">
+                    <span class="text-xl leading-none mt-0.5">🎁</span>
+                    <div>
+                        <p class="font-bold text-berry-700">活動費用</p>
+                        <p class="text-stone-700 mt-0.5"><strong class="text-berry-600">全程免費</strong>（原價 NT$ 1,200/人，含材料一份及現場工具借用）</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3 p-3 rounded-xl bg-stone-100/80">
+                    <span class="text-xl leading-none mt-0.5">👥</span>
+                    <div>
+                        <p class="font-bold text-stone-800">活動名額</p>
+                        <p class="text-stone-600 mt-0.5">每場限額 <strong>15 名</strong>（額滿後將自動轉為候補資格）</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 報名表單 -->
+        <form id="registration-form" class="bg-white rounded-2xl shadow-lg border border-stone-200/80 overflow-hidden" novalidate>
+            <div class="bg-pine-800 text-white px-6 py-4 flex items-center justify-between">
+                <h2 class="font-serif text-lg sm:text-xl font-bold">填寫報名資料</h2>
+                <span class="text-xs text-pine-100"><span class="text-red-300">*</span> 為必填欄位</span>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-8">
+                
+                <!-- 區塊一：基本聯絡資料 -->
+                <div class="space-y-5">
+                    <h3 class="text-base font-bold text-pine-800 border-b border-stone-200 pb-2 flex items-center gap-2">
+                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-pine-100 text-pine-800 text-xs font-bold">1</span>
+                        基本聯絡資料
+                    </h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-stone-700 mb-1.5">
+                                參加者姓名 <span class="text-berry-600">*</span>
+                            </label>
+                            <input type="text" id="name" name="name" required placeholder="請輸入真實姓名"
+                                class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-pine-600 focus:ring-2 focus:ring-pine-600/20 outline-none transition">
+                        </div>
+
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-stone-700 mb-1.5">
+                                聯絡電話 <span class="text-berry-600">*</span>
+                            </label>
+                            <input type="tel" id="phone" name="phone" required placeholder="09xx-xxx-xxx"
+                                class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-pine-600 focus:ring-2 focus:ring-pine-600/20 outline-none transition">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-stone-700 mb-1.5">
+                                電子信箱 Email <span class="text-berry-600">*</span>
+                            </label>
+                            <input type="email" id="email" name="email" required placeholder="用於寄送報名成功通知信"
+                                class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-pine-600 focus:ring-2 focus:ring-pine-600/20 outline-none transition">
+                        </div>
+
+                        <div>
+                            <label for="age" class="block text-sm font-medium text-stone-700 mb-1.5">
+                                年齡層（選填）
+                            </label>
+                            <select id="age" name="age"
+                                class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-pine-600 focus:ring-2 focus:ring-pine-600/20 outline-none transition bg-white">
+                                <option value="">請選擇年齡層</option>
+                                <option value="18歲以下">18 歲以下（建議由家長陪同）</option>
+                                <option value="19-30歲">19 - 30 歲</option>
+                                <option value="31-45歲">31 - 45 歲</option>
+                                <option value="46歲以上">46 歲以上</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 區塊二：場次與材料選擇 -->
+                <div class="space-y-5">
+                    <h3 class="text-base font-bold text-pine-800 border-b border-stone-200 pb-2 flex items-center gap-2">
+                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-pine-100 text-pine-800 text-xs font-bold">2</span>
+                        場次與材料選擇
+                    </h3>
+
+                    <!-- 場次選擇 -->
+                    <div>
+                        <label class="block text-sm font-medium text-stone-700 mb-2">
+                            您希望報名的場次 <span class="text-berry-600">*</span>
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="theme-card cursor-pointer">
+                                <input type="radio" name="session" value="上午場｜10:00 - 12:00" class="sr-only" required>
+                                <div class="relative p-4 rounded-xl border-2 border-stone-200 hover:border-pine-600/50 transition flex items-center justify-between">
+                                    <div>
+                                        <p class="font-bold text-stone-800">☀️ 上午場</p>
+                                        <p class="text-sm text-stone-500 mt-0.5">10:00 - 12:00</p>
+                                    </div>
+                                    <span class="check-badge opacity-0 transform scale-75 transition w-6 h-6 rounded-full bg-pine-700 text-white flex items-center justify-center text-xs">✓</span>
+                                </div>
+                            </label>
+                            <label class="theme-card cursor-pointer">
+                                <input type="radio" name="session" value="下午場｜14:00 - 16:00" class="sr-only" required>
+                                <div class="relative p-4 rounded-xl border-2 border-stone-200 hover:border-pine-600/50 transition flex items-center justify-between">
+                                    <div>
+                                        <p class="font-bold text-stone-800">☕ 下午場</p>
+                                        <p class="text-sm text-stone-500 mt-0.5">14:00 - 16:00</p>
+                                    </div>
+                                    <span class="check-badge opacity-0 transform scale-75 transition w-6 h-6 rounded-full bg-pine-700 text-white flex items-center justify-center text-xs">✓</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 參加人數 -->
+                    <div>
+                        <label class="block text-sm font-medium text-stone-700 mb-2">
+                            參加人數（每人限製作一份花圈） <span class="text-berry-600">*</span>
+                        </label>
+                        <div class="flex flex-wrap gap-3">
+                            <label class="theme-card cursor-pointer flex-1 min-w-[120px]">
+                                <input type="radio" name="guests" value="1" class="sr-only" checked>
+                                <div class="p-3 rounded-xl border-2 border-stone-200 hover:border-pine-600/50 transition text-center font-medium text-stone-700">
+                                    1 位（個人參加）
+                                </div>
+                            </label>
+                            <label class="theme-card cursor-pointer flex-1 min-w-[120px]">
+                                <input type="radio" name="guests" value="2" class="sr-only">
+                                <div class="p-3 rounded-xl border-2 border-stone-200 hover:border-pine-600/50 transition text-center font-medium text-stone-700">
+                                    2 位（攜伴同行）
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 動態顯示：同行者姓名 -->
+                    <div id="companion-field" class="hidden fade-in bg-pine-50/70 p-4 rounded-xl border border-pine-200/70">
+                        <label for="companionName" class="block text-sm font-medium text-pine-900 mb-1.5">
+                            同行者姓名 <span class="text-berry-600">*</span>
+                        </label>
+                        <input type="text" id="companionName" name="companionName" placeholder="請填寫同行親友的真實姓名"
+                            class="w-full px-4 py-2.5 rounded-xl border border-pine-200 bg-white focus:border-pine-600 focus:ring-2 focus:ring-pine-600/20 outline-none transition">
+                    </div>
+
+                    <!-- 花圈裝飾色系 -->
+                    <div>
+                        <label class="block text-sm font-medium text-stone-700 mb-2">
+                            您偏好的花圈裝飾色系 <span class="text-berry-600">*</span>
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <label class="theme-card cursor-pointer">
+                                <input type="radio" name="colorTheme" value="經典紅金" class="sr-only" required>
+                                <div class="relative h-full p-4 rounded-xl border-2 border-stone-200 hover:border-pine-600/50 transition flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex items-center gap-1.5 mb-2">
+                                            <span class="w-4 h-4 rounded-full bg-berry-600 inline-block shadow-inner"></span>
+                                            <span class="w-4 h-4 rounded-full bg-gold-400 inline-block shadow-inner"></span>
+                                            <span class="w-4 h-4 rounded-full bg-pine-700 inline-block shadow-inner"></span>
+                                        </div>
+                                        <p class="font-bold text-stone-800">經典紅金</p>
+                                        <p class="text-xs text-stone-500 mt-1">耶誕紅、金色松果、紅格紋緞帶</p>
+                                    </div>
+                                    <span class="check-badge opacity-0 transform scale-75 transition absolute top-3 right-3 w-5 h-5 rounded-full bg-pine-700 text-white flex items-center justify-center text-[10px]">✓</span>
+                                </div>
+                            </label>
+
+                            <label class="theme-card cursor-pointer">
+                                <input type="radio" name="colorTheme" value="森林木質" class="sr-only" required>
+                                <div class="relative h-full p-4 rounded-xl border-2 border-stone-200 hover:border-pine-600/50 transition flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex items-center gap-1.5 mb-2">
+                                            <span class="w-4 h-4 rounded-full bg-amber-800 inline-block shadow-inner"></span>
+                                            <span class="w-4 h-4 rounded-full bg-orange-400 inline-block shadow-inner"></span>
+                                            <span class="w-4 h-4 rounded-full bg-stone-300 inline-block shadow-inner"></span>
+                                        </div>
+                                        <p class="font-bold text-stone-800">森林木質</p>
+                                        <p class="text-xs text-stone-500 mt-1">自然原木色、棉麻緞帶、乾燥橙片</p>
+                                    </div>
+                                    <span class="check-badge opacity-0 transform scale-75 transition absolute top-3 right-3 w-5 h-5 rounded-full bg-pine-700 text-white flex items-center justify-center text-[10px]">✓</span>
+                                </div>
+                            </label>
+
+                            <label class="theme-card cursor-pointer">
+                                <input type="radio" name="colorTheme" value="浪漫雪白" class="sr-only" required>
+                                <div class="relative h-full p-4 rounded-xl border-2 border-stone-200 hover:border-pine-600/50 transition flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex items-center gap-1.5 mb-2">
+                                            <span class="w-4 h-4 rounded-full bg-white border border-stone-300 inline-block shadow-inner"></span>
+                                            <span class="w-4 h-4 rounded-full bg-slate-300 inline-block shadow-inner"></span>
+                                            <span class="w-4 h-4 rounded-full bg-amber-100 inline-block shadow-inner"></span>
+                                        </div>
+                                        <p class="font-bold text-stone-800">浪漫雪白</p>
+                                        <p class="text-xs text-stone-500 mt-1">白色棉花、銀色飾品、米白蕾絲</p>
+                                    </div>
+                                    <span class="check-badge opacity-0 transform scale-75 transition absolute top-3 right-3 w-5 h-5 rounded-full bg-pine-700 text-white flex items-center justify-center text-[10px]">✓</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 手作經驗 -->
+                    <div>
+                        <label for="experience" class="block text-sm font-medium text-stone-700 mb-1.5">
+                            是否曾有花藝或手作經驗？（僅供講師調整教學節奏參考）
+                        </label>
+                        <select id="experience" name="experience"
+                            class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-pine-600 focus:ring-2 focus:ring-pine-600/20 outline-none transition bg-white">
+                            <option value="完全沒有，是第一次體驗">完全沒有，是第一次體驗</option>
+                            <option value="偶爾有做過類似手作">偶爾有做過類似手作</option>
+                            <option value="有豐富經驗">有豐富經驗</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 區塊三：活動須知與同意事項 -->
+                <div class="space-y-4">
+                    <h3 class="text-base font-bold text-pine-800 border-b border-stone-200 pb-2 flex items-center gap-2">
+                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-pine-100 text-pine-800 text-xs font-bold">3</span>
+                        活動須知與同意事項
+                    </h3>
+
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-stone-200 bg-stone-50/80 cursor-pointer hover:bg-stone-100/70 transition">
+                        <input type="checkbox" id="agreeCancel" name="agreeCancel" required
+                            class="mt-1 w-4 h-4 rounded text-pine-700 focus:ring-pine-600 accent-pine-700">
+                        <span class="text-sm text-stone-700 leading-relaxed">
+                            <strong class="text-stone-900">免費名額珍惜確認 <span class="text-berry-600">*</span></strong>：我了解本活動為免費公益回饋性質，材料皆由主辦單位提前採購準備。若報名成功後臨時不克前來，<strong>請務必於活動前 2 日（12/24 前）主動通知取消</strong>，將名額釋出給候補朋友。
+                        </span>
+                    </label>
+
+                    <label class="flex items-start gap-3 p-3.5 rounded-xl border border-stone-200 bg-stone-50/80 cursor-pointer hover:bg-stone-100/70 transition">
+                        <input type="checkbox" id="agreeBag" name="agreeBag" required
+                            class="mt-1 w-4 h-4 rounded text-pine-700 focus:ring-pine-600 accent-pine-700">
+                        <span class="text-sm text-stone-700 leading-relaxed">
+                            <strong class="text-stone-900">攜帶環保袋提醒 <span class="text-berry-600">*</span></strong>：我知道花圈成品直徑約 25-30 公分，為響應環保，活動當天我會<strong>自備大尺寸手提袋或紙袋</strong>裝盛成品回家。
+                        </span>
+                    </label>
+
+                    <div class="p-3.5 rounded-xl border border-stone-200 bg-stone-50/80">
+                        <p class="text-sm font-bold text-stone-900 mb-1">
+                            肖像權使用同意 <span class="text-berry-600">*</span>
+                        </p>
+                        <p class="text-xs text-stone-500 mb-2.5">活動期間主辦單位將進行側拍紀錄，作為未來活動宣傳與成果發表使用。</p>
+                        <div class="flex flex-col sm:flex-row gap-3 text-sm">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="photoConsent" value="同意拍攝與使用" required class="accent-pine-700">
+                                <span>同意拍攝與使用</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="photoConsent" value="不同意露出正臉" required class="accent-pine-700">
+                                <span>不同意露出正臉（現場將發放識別貼紙）</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 區塊四：其他備註 -->
+                <div>
+                    <label for="notes" class="block text-sm font-medium text-stone-700 mb-1.5">
+                        對這次活動有什麼期待，或有任何需要我們協助的地方嗎？（選填）
+                    </label>
+                    <textarea id="notes" name="notes" rows="3" placeholder="例如：需要提供無障礙座位、對特定花材過敏等..."
+                        class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-pine-600 focus:ring-2 focus:ring-pine-600/20 outline-none transition resize-none"></textarea>
+                </div>
+
+                <!-- 錯誤訊息提示區 -->
+                <div id="error-banner" class="hidden p-4 rounded-xl bg-berry-50 border border-berry-100 text-berry-700 text-sm flex items-center gap-2">
+                    <span>⚠️</span>
+                    <span id="error-text">請確認所有必填欄位皆已填寫完整。</span>
+                </div>
+
+                <!-- 送出按鈕 -->
+                <div class="pt-2">
+                    <button type="submit" id="submit-btn"
+                        class="w-full py-3.5 px-6 rounded-xl bg-berry-600 hover:bg-berry-700 active:scale-[0.99] text-white font-bold text-base shadow-md hover:shadow-lg transition duration-200 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+                        <span id="submit-btn-text">🎄 送出免費活動報名表</span>
+                    </button>
+                    <p class="text-center text-xs text-stone-400 mt-3">
+                        提交後，工作人員將於 2 個工作天內寄送確認信至您的 Email。
+                    </p>
+                </div>
+            </div>
+        </form>
+    </main>
+
+    <!-- 報名成功確認彈窗 -->
+    <div id="success-modal" class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 sm:p-8 text-center fade-in">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-pine-100 text-pine-700 flex items-center justify-center text-3xl">
+                🎉
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-pine-900 mb-2">報名資料已送出！</h3>
+            <p class="text-sm text-stone-600 mb-5 leading-relaxed">
+                感謝您的熱情參與！我們已收到您的報名，確認信將寄送至您的信箱，請留意收件匣。
+            </p>
+            <div id="modal-summary" class="text-left text-sm bg-pine-50/80 border border-pine-100 rounded-xl p-4 space-y-1.5 mb-6">
+                <!-- 由 JS 動態填入摘要 -->
+            </div>
+            <button type="button" id="close-modal-btn"
+                class="w-full py-3 px-6 rounded-xl bg-pine-700 hover:bg-pine-800 text-white font-bold transition">
+                完成並返回頁面
+            </button>
+        </div>
+    </div>
+
+    <!-- 互動邏輯腳本 -->
+    <script>
+        // 1. 生成背景輕柔飄雪效果（含雪花符號與圓點微雪雙層次）
+        const snowContainer = document.getElementById('snow-container');
+        const snowChars = ['❄', '❅', '•', '•'];
+        for (let i = 0; i < 36; i++) {
+            const flake = document.createElement('div');
+            flake.className = 'snowflake';
+            const char = snowChars[Math.floor(Math.random() * snowChars.length)];
+            flake.textContent = char;
+            flake.style.left = Math.random() * 100 + 'vw';
+            flake.style.fontSize = (char === '•' ? Math.random() * 10 + 10 : Math.random() * 12 + 12) + 'px';
+            flake.style.animationDuration = (Math.random() * 7 + 7) + 's';
+            flake.style.animationDelay = (Math.random() * 10) + 's';
+            snowContainer.appendChild(flake);
+        }
+
+        // 2. 動態顯示/隱藏「同行者姓名」欄位
+        const companionField = document.getElementById('companion-field');
+        const companionInput = document.getElementById('companionName');
+        document.querySelectorAll('input[name="guests"]').forEach((radio) => {
+            radio.addEventListener('change', (e) => {
+                if (e.target.value === '2') {
+                    companionField.classList.remove('hidden');
+                    companionInput.required = true;
+                } else {
+                    companionField.classList.add('hidden');
+                    companionInput.required = false;
+                    companionInput.value = '';
+                }
+            });
+        });
+
+        // 3. 表單驗證與送出處理（串接 Google Apps Script Web App）
+        // 已填入您部署完成的 GAS 網頁應用程式網址
+        const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwKWhTjsvlRSqK6zwF2CVCP18hFdYz-4Cjg6dsclrnO7_RYdcZtqQBf7mbrw9Duh4Db/exec';
+
+        const form = document.getElementById('registration-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const submitBtnText = document.getElementById('submit-btn-text');
+        const errorBanner = document.getElementById('error-banner');
+        const errorText = document.getElementById('error-text');
+        const successModal = document.getElementById('success-modal');
+        const modalSummary = document.getElementById('modal-summary');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        function showError(message) {
+            errorText.textContent = message;
+            errorBanner.classList.remove('hidden');
+            errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function hideError() {
+            errorBanner.classList.add('hidden');
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideError();
+
+            // 取得欄位值
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const age = document.getElementById('age').value;
+            const sessionEl = document.querySelector('input[name="session"]:checked');
+            const guests = document.querySelector('input[name="guests"]:checked').value;
+            const companionName = companionInput.value.trim();
+            const colorThemeEl = document.querySelector('input[name="colorTheme"]:checked');
+            const experience = document.getElementById('experience').value;
+            const agreeCancel = document.getElementById('agreeCancel').checked;
+            const agreeBag = document.getElementById('agreeBag').checked;
+            const photoConsentEl = document.querySelector('input[name="photoConsent"]:checked');
+            const notes = document.getElementById('notes').value.trim();
+
+            // 檢查必填項目
+            if (!name || !phone || !email) {
+                return showError('請填寫完整的「參加者姓名」、「聯絡電話」與「電子信箱」。');
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                return showError('請輸入正確的電子信箱 Email 格式。');
+            }
+            if (!sessionEl) {
+                return showError('請選擇您希望報名的「活動場次」。');
+            }
+            if (guests === '2' && !companionName) {
+                return showError('您選擇了 2 位參加，請填寫「同行者姓名」。');
+            }
+            if (!colorThemeEl) {
+                return showError('請選擇您偏好的「花圈裝飾色系」。');
+            }
+            if (!agreeCancel || !agreeBag || !photoConsentEl) {
+                return showError('請詳閱並勾選同意所有的「活動須知與同意事項」。');
+            }
+
+            // 整理要送往 GAS 的資料物件（欄位名稱與 Code.gs 嚴格對應）
+            const payload = {
+                name,
+                phone,
+                email,
+                age,
+                session: sessionEl.value,
+                guests,
+                companionName,
+                colorTheme: colorThemeEl.value,
+                experience,
+                agreeCancel,
+                agreeBag,
+                photoConsent: photoConsentEl.value,
+                notes
+            };
+
+            // 鎖定按鈕避免重複送出
+            submitBtn.disabled = true;
+            submitBtnText.textContent = '⏳ 資料傳送中，請稍候...';
+
+            try {
+                // 使用 text/plain 與 mode: 'no-cors' 避開 GAS 跨網域預檢 (CORS Preflight) 錯誤
+                await fetch(GAS_WEB_APP_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                // 組合報名摘要內容並顯示確認視窗
+                const summaryItems = [
+                    `<p><strong class="text-pine-900">報名姓名：</strong>${escapeHtml(name)}</p>`,
+                    `<p><strong class="text-pine-900">報名場次：</strong>${escapeHtml(sessionEl.value)}</p>`,
+                    `<p><strong class="text-pine-900">參加人數：</strong>${guests} 位${guests === '2' ? `（同行者：${escapeHtml(companionName)}）` : ''}</p>`,
+                    `<p><strong class="text-pine-900">偏好色系：</strong>${escapeHtml(colorThemeEl.value)}</p>`,
+                    `<p><strong class="text-pine-900">通知信箱：</strong>${escapeHtml(email)}</p>`
+                ];
+                modalSummary.innerHTML = summaryItems.join('');
+
+                successModal.classList.remove('hidden');
+                successModal.classList.add('flex');
+            } catch (err) {
+                showError('送出時發生網路錯誤，請稍後再試或聯繫主辦單位。');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtnText.textContent = '🎄 送出免費活動報名表';
+            }
+        });
+
+        // 防止 XSS 的簡易轉義函式
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // 關閉彈窗並重置表單
+        closeModalBtn.addEventListener('click', () => {
+            successModal.classList.add('hidden');
+            successModal.classList.remove('flex');
+            form.reset();
+            companionField.classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // 4. 背景音樂播放控制（處理瀏覽器自動播放限制）
+        const bgMusic = document.getElementById('bg-music');
+        const musicToggleBtn = document.getElementById('music-toggle-btn');
+        const musicIcon = document.getElementById('music-icon');
+        const musicLabel = document.getElementById('music-label');
+        bgMusic.volume = 0.5;
+
+        function updateMusicUI(isPlaying) {
+            if (isPlaying) {
+                musicIcon.textContent = '🔊';
+                musicLabel.textContent = '暫停音樂';
+                musicToggleBtn.classList.add('ring-2', 'ring-gold-400/60');
+            } else {
+                musicIcon.textContent = '🎵';
+                musicLabel.textContent = '播放音樂';
+                musicToggleBtn.classList.remove('ring-2', 'ring-gold-400/60');
+            }
+        }
+
+        musicToggleBtn.addEventListener('click', async () => {
+            if (bgMusic.paused) {
+                try {
+                    await bgMusic.play();
+                    updateMusicUI(true);
+                } catch (err) {
+                    console.warn('音樂播放失敗:', err);
+                }
+            } else {
+                bgMusic.pause();
+                updateMusicUI(false);
+            }
+        });
+
+        // 嘗試在頁面載入後自動播放（若被瀏覽器阻擋，則維持按鈕提示供使用者點擊）
+        bgMusic.play().then(() => {
+            updateMusicUI(true);
+        }).catch(() => {
+            updateMusicUI(false);
+        });
+    </script>
+</body>
+</html>
